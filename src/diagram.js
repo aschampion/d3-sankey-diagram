@@ -137,6 +137,7 @@ export default function sankeyDiagram () {
     const linkEnter = linkSel.enter()
       .append('g')
       .attr('class', 'link')
+      .attr('data-backwards', d => d.source.rank >= d.target.rank)
       .on('click', selectLink)
 
     linkEnter.append('path')

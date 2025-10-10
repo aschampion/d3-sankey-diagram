@@ -14,13 +14,13 @@ export default function prepareNodePorts (G, sortPorts) {
 
     G.inEdges(u).forEach(e => {
       const edge = G.edge(e)
-      const port = getOrSet(edge.targetPortId || 'in', node.direction !== 'l' ? 'west' : 'east')
+      const port = getOrSet(edge.targetPortId || 'in', node.direction !== 'l' && !node.backwards ? 'west' : 'east')
       port.incoming.push(e)
       edge.targetPort = port
     })
     G.outEdges(u).forEach(e => {
       const edge = G.edge(e)
-      const port = getOrSet(edge.sourcePortId || 'out', node.direction !== 'l' ? 'east' : 'west')
+      const port = getOrSet(edge.sourcePortId || 'out', node.direction !== 'l' && !node.backwards ? 'east' : 'west')
       port.outgoing.push(e)
       edge.sourcePort = port
     })

@@ -56,7 +56,7 @@ export function removeDummyNodes (G) {
       dummyEdges = G.outEdges(v).map(e => G.edge(e))
       dummyEdges.forEach((dummyEdge, i) => {
         dummyEdge.origLabel.points.push({
-          x: (node.x0 + node.x1) / 2,
+          x: node.backwards && dummyEdge.d1 === 'l' ? node.x1 : node.x0,
           y: dummyEdge.y0,
           d: dummyEdge.d0,
           ro: dummyEdge.r0,

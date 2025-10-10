@@ -32,7 +32,9 @@ function setEdgeEndpoints (G) {
       sy = node.y + port.y
       ty = node.y + port.y
 
-      port.outgoing.forEach(e => {
+      let og = port.outgoing
+      if (node.backwards) og = og.slice().reverse()
+      og.forEach(e => {
         const link = G.edge(e)
         // link.x0 = node.x1
         link.y0 = sy + link.dy / 2
@@ -40,7 +42,9 @@ function setEdgeEndpoints (G) {
         sy += link.dy
       })
 
-      port.incoming.forEach(e => {
+      let ig = port.incoming
+      if (node.backwards) ig = ig.slice().reverse()
+      ig.forEach(e => {
         const link = G.edge(e)
         // link.x1 = node.x0
         link.y1 = ty + link.dy / 2
@@ -63,8 +67,13 @@ function setEdgeCurvatures (G) {
     setEdgeEndCurvatures(node.toElsewhere, 'r0')
     setEdgeEndCurvatures(node.fromElsewhere, 'r1')
     node.ports.forEach(port => {
-      setEdgeEndCurvatures(port.outgoing.map(e => G.edge(e)), 'r0')
-      setEdgeEndCurvatures(port.incoming.map(e => G.edge(e)), 'r1')
+      let og = port.outgoing
+      if (node.backwards) og = og.slice().reverse()
+      setEdgeEndCurvatures(og.map(e => G.edge(e)), 'r0')
+
+      let ig = port.incoming
+      if (node.backwards) ig = ig.slice().reverse()
+      setEdgeEndCurvatures(ig.map(e => G.edge(e)), 'r1')
     })
   })
 }
