@@ -4,7 +4,7 @@ import sankeyLink from './linkPath.js'
 import sankeyNode from './node.js'
 import positionGroup from './positionGroup.js'
 
-import { select, event } from 'd3-selection'
+import { select } from 'd3-selection'
 import { transition } from 'd3-transition'
 import { dispatch } from 'd3-dispatch'
 import { format } from 'd3-format'
@@ -281,13 +281,13 @@ export default function sankeyDiagram () {
     return a.dy - b.dy
   }
 
-  function selectLink (d) {
+  function selectLink (event, d) {
     event.stopPropagation()
     const el = select(this).node()
     listeners.call('selectLink', el, d)
   }
 
-  function selectNode (d) {
+  function selectNode (event, d) {
     event.stopPropagation()
     const el = select(this).node()
     listeners.call('selectNode', el, d)
