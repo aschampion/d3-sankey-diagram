@@ -172,17 +172,17 @@ export default function sankeyLink () {
     const f = d.y1 > d.y0 ? 1 : -1
     const hs = h * Math.sin(theta)
     const hc = h * Math.cos(theta)
-    const x2 = d.x0 + r * Math.sin(Math.abs(theta))
-    const x3 = d.x1 + r * Math.sin(Math.abs(theta))
+    const x2 = d.x0 + r * Math.sin(theta)
+    const x3 = d.x1 + r * Math.sin(theta)
     const y2 = d.y0 + r * f * (1 - Math.cos(theta))
-    const y3 = d.y1 - r * f * (1 - Math.cos(theta))
+    const y3 = d.y1 - r * f * (1 + Math.cos(theta))
 
     function arc (dir) {
       const f = (dir * theta > 0) ? 1 : 0
       let rr = (dir * theta > 0) ? (r + h) : (r - h)
       // straight line
       if (theta === 0) { rr = r }
-      return 'A' + rr + ' ' + rr + ' ' + Math.abs(theta) + ' 0 ' + f + ' '
+      return 'A' + rr + ' ' + rr + ' ' + t + ' 0 ' + f + ' '
     }
 
     return ('M' + [x0, y0 - h] + ' ' +
