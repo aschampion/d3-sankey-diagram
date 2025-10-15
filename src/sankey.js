@@ -78,6 +78,7 @@ export default function sankeyLayout () {
 
   // node width
   let dx = 1
+  let nodeWidthValue = function (n) { return dx }
 
   let scale = null
   let linkValue = function (e) { return e.value }
@@ -97,7 +98,7 @@ export default function sankeyLayout () {
         const node = G.node(u)
         const pos = nodePosition(node.data)
         node.x0 = pos[0]
-        node.x1 = pos[0] + dx
+        node.x1 = pos[0] + nodeWidthValue(node)
         node.y = pos[1]
       })
       setWidths(G, scale)
@@ -124,7 +125,7 @@ export default function sankeyLayout () {
 
       // position nodes
       verticalLayout(nested, y1 - y0, whitespace)
-      positionHorizontally(G, x1 - x0, dx)
+      positionHorizontally(G, x1 - x0, dx, nodeWidthValue)
 
       // adjust origin
       G.nodes().forEach(u => {
@@ -267,6 +268,12 @@ export default function sankeyLayout () {
   sankey.nodeWidth = function (x) {
     if (!arguments.length) return dx
     dx = x
+    return sankey
+  }
+
+  sankey.nodeWidthValue = function (x) {
+    if (!arguments.length) return nodeWidthValue
+    nodeWidthValue = function (d) { return x(d) || dx}
     return sankey
   }
 

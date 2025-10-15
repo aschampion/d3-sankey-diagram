@@ -9,7 +9,7 @@ import { max } from 'd3-array'
 //   return dx
 // }
 
-export default function positionHorizontally (G, width, nodeWidth) {
+export default function positionHorizontally (G, width, nodeWidth, nodeWidthValue) {
   // const minWidths = new Array(maxRank).fill(0)
   // G.edges().forEach(e => {
   //   const r0 = G.node(e.v).rank || 0
@@ -38,10 +38,19 @@ export default function positionHorizontally (G, width, nodeWidth) {
 
   const maxRank = max(G.nodes(), u => G.node(u).rank || 0) || 0
   const dx = (width - nodeWidth) / maxRank
+  let rankToMaxWidth = new Map()
+  G.nodes().forEach(u => {
+    const node = G.node(u)
+    let rank = node.rank || 0
+    let w = ("data" in node ? nodeWidthValue(node) : nodeWidth)
+    if (!rankToMaxWidth.has(rank) || w > rankToMaxWidth.get(rank)) {
+      rankToMaxWidth.set(rank, w)
+    }
+  })
 
   G.nodes().forEach(u => {
     const node = G.node(u)
     node.x0 = dx * (node.rank || 0)
-    node.x1 = node.x0 + nodeWidth
+    node.x1 = node.x0 + ("data" in node ? nodeWidthValue(node) : nodeWidth)
   })
 }
